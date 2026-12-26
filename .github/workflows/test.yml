@@ -15,4 +15,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
+      # Windows has no per-process time zone; the tests expect Lima
+      - if: runner.os == 'Windows'
+        run: tzutil /s "SA Pacific Standard Time"
       - run: python -m unittest discover -s tests -v
