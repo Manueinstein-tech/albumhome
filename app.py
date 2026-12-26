@@ -141,6 +141,13 @@ class App:
 
 
 def open_path(p):
+    if p.endswith(".html"):  # straight to a browser, so Windows doesn't ask which program to use
+        for exe in browsers():
+            try:
+                subprocess.Popen([str(exe), "--new-window", Path(p).as_uri()])
+                return
+            except OSError:
+                continue
     if sys.platform == "win32":
         os.startfile(p)
     elif p.endswith(".html"):
@@ -202,8 +209,8 @@ def serve(app, port=0):
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/#{app.token}"
 
 
-def show(url):
-    """A window of its own when Edge or Chrome is there; a normal browser tab otherwise."""
+def browsers():
+    """Edge and Chrome, where they are usually installed."""
     tries = []
     if sys.platform == "win32":
         for base in (os.environ.get("ProgramFiles(x86)"), os.environ.get("ProgramFiles"), os.environ.get("LOCALAPPDATA")):
@@ -211,13 +218,17 @@ def show(url):
                 tries += [Path(base, "Microsoft/Edge/Application/msedge.exe"), Path(base, "Google/Chrome/Application/chrome.exe")]
     elif sys.platform == "darwin":
         tries = [Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"), Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge")]
-    for exe in tries:
-        if exe.is_file():
-            try:
-                subprocess.Popen([str(exe), f"--app={url}", "--window-size=1120,780"])
-                return
-            except OSError:
-                continue
+    return [exe for exe in tries if exe.is_file()]
+
+
+def show(url):
+    """A window of its own when Edge or Chrome is there; a normal browser tab otherwise."""
+    for exe in browsers():
+        try:
+            subprocess.Popen([str(exe), f"--app={url}", "--window-size=1120,780"])
+            return
+        except OSError:
+            continue
     webbrowser.open(url)
 
 

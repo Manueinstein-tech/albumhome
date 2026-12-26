@@ -47,6 +47,17 @@ class Window(unittest.TestCase):
         v = self.wait()["result"]
         self.assertEqual(v["ok"], v["total"])
 
+    def test_gallery_goes_straight_to_a_browser(self):
+        calls = []
+        old = A.browsers, A.subprocess.Popen
+        A.browsers, A.subprocess.Popen = lambda: [Path("edge.exe")], lambda c, **k: calls.append(c)
+        try:
+            A.open_path(str(Path(self.tmp.name) / "Ver mis fotos.html"))
+        finally:
+            A.browsers, A.subprocess.Popen = old
+        self.assertEqual(calls[0][:2], ["edge.exe", "--new-window"])
+        self.assertTrue(calls[0][2].startswith("file:///") and calls[0][2].endswith("Ver%20mis%20fotos.html"))
+
     def test_strangers_stay_out(self):
         for head in ({"X-Token": "no"}, {"Host": "evil.example"}):
             with self.assertRaises(urllib.error.HTTPError) as e:
