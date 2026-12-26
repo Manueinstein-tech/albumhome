@@ -7,6 +7,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import webbrowser
@@ -66,10 +67,15 @@ class App:
 
     def do_pick(self, d):
         me = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, os.path.abspath(__file__)]
-        out = subprocess.run(me + ["--pick", d["kind"] if d["kind"] in ("zips", "folder") else "folder", str(d.get("title", ""))[:100]],
-                             capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"},
-                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        return dict(paths=[x for x in out.stdout.splitlines() if x], failed=out.returncode != 0)
+        kind = d["kind"] if d["kind"] in ("zips", "folder") else "folder"
+        with tempfile.TemporaryDirectory() as tmp:  # a windowed .exe has no stdout, so the answer comes in a file
+            answer = Path(tmp, "answer.json")
+            subprocess.run(me + ["--pick", kind, str(answer), str(d.get("title", ""))[:100]],
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            try:
+                return dict(paths=json.loads(answer.read_text("utf-8")), failed=False)
+            except (OSError, ValueError):
+                return dict(paths=[], failed=True)
 
     def do_target(self, d):
         t = Path(d["path"])
@@ -232,7 +238,7 @@ def show(url):
     webbrowser.open(url)
 
 
-def pick(kind, title):
+def pick(kind, answer, title):
     import tkinter
     from tkinter import filedialog
     root = tkinter.Tk()
@@ -242,16 +248,16 @@ def pick(kind, title):
         got = filedialog.askopenfilenames(title=title, filetypes=[("Google Takeout", "*.zip")])
     else:
         got = [filedialog.askdirectory(title=title, mustexist=False)]
-    sys.stdout.write("\n".join(str(Path(x)) for x in got if x))
+    Path(answer).write_text(json.dumps([str(Path(x)) for x in got if x]), "utf-8")
 
 
 def main():
-    if len(sys.argv) > 2 and sys.argv[1] == "--pick":
-        return pick(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "")
+    if len(sys.argv) > 4 and sys.argv[1] == "--pick":
+        return pick(*sys.argv[2:5])
     app = App()
     srv, url = serve(app)
-    if "--no-window" in sys.argv:
-        print(url, flush=True)
+    if len(sys.argv) > 2 and sys.argv[1] == "--url-file":  # used by tests/try_exe.py
+        Path(sys.argv[2]).write_text(url, "utf-8")
     else:
         show(url)
     while True:  # leave once the window has been gone for a while and no work is running

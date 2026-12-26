@@ -58,6 +58,15 @@ class Window(unittest.TestCase):
         self.assertEqual(calls[0][:2], ["edge.exe", "--new-window"])
         self.assertTrue(calls[0][2].startswith("file:///") and calls[0][2].endswith("Ver%20mis%20fotos.html"))
 
+    def test_picker_answers_without_a_console(self):
+        def fake_run(cmd, **k):
+            Path(cmd[-2]).write_text(json.dumps(["C:\\Año nuevo\\a.zip"]), "utf-8")
+        old, A.subprocess.run = A.subprocess.run, fake_run
+        try:
+            self.assertEqual(self.app.do_pick(dict(kind="zips", title="x")), dict(paths=["C:\\Año nuevo\\a.zip"], failed=False))
+        finally:
+            A.subprocess.run = old
+
     def test_strangers_stay_out(self):
         for head in ({"X-Token": "no"}, {"Host": "evil.example"}):
             with self.assertRaises(urllib.error.HTTPError) as e:

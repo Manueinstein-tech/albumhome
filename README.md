@@ -2,9 +2,9 @@
 
 **Bring your Google photos home, with their dates, places and albums. And know if any are missing.**
 
-AlbumHome reads the zip files from [Google Takeout](https://takeout.google.com) and builds a clean copy on your computer.
+AlbumHome reads the zip files from [Google Takeout](https://takeout.google.com) and builds a clean copy on your computer. [Español](README.es.md)
 
-> **Early version (0.1), not released yet.** Tested with made-up exports only. Keep Google's zip files.
+> **Early version (0.1), not released yet.** Tested on Windows with a made-up export and one very small real one. Keep Google's zip files.
 
 ## What you get
 
