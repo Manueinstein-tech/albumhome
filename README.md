@@ -2,9 +2,13 @@
 
 **Bring your Google photos home, with their dates, places and albums. And know if any are missing.**
 
-AlbumHome reads the zip files from [Google Takeout](https://takeout.google.com) and builds a clean copy on your computer. [Español](README.es.md)
+**[Download for Windows](https://github.com/Manueinstein-tech/albumhome/releases/latest/download/AlbumHome.exe)** · [Website and video](https://manueinstein-tech.github.io/albumhome/en/) · [Español](README.es.md)
 
-> **Early version (0.1), not released yet.** Tested on Windows with a made-up export and one very small real one. Keep Google's zip files.
+[![Your albums in the offline gallery](docs/media/how-en.jpg)](https://manueinstein-tech.github.io/albumhome/en/#use)
+
+AlbumHome reads the zip files from [Google Takeout](https://takeout.google.com) and builds a clean copy on your computer.
+
+> **Early version (0.1).** Tested on Windows with a real export of 950 photos. Keep a second copy before you delete anything from Google.
 
 ## What you get
 
@@ -18,7 +22,9 @@ Your photos never leave your computer, and Google's files are only read.
 
 ## Run it
 
-Windows: open `run-windows.bat`. Others: `pip install -r requirements.txt`, then `python app.py`. Needs Python 3.11 or later.
+Windows: open `AlbumHome.exe`. It isn't signed, so Windows may warn you: press **More info**, then **Run anyway**. Its SHA-256 is next to it in [Releases](https://github.com/Manueinstein-tech/albumhome/releases).
+
+From source, on Windows, macOS or Linux: `pip install -r requirements.txt`, then `python app.py`. Needs Python 3.11 or later.
 
 ## What it can't do
 

@@ -2,9 +2,13 @@
 
 **Trae tus fotos de Google a tu computadora, con sus fechas, lugares y álbumes. Y entérate si falta alguna.**
 
-AlbumHome lee los archivos ZIP de [Google Takeout](https://takeout.google.com) y arma una copia ordenada en tu disco. [English](README.md)
+**[Descargar para Windows](https://github.com/Manueinstein-tech/albumhome/releases/latest/download/AlbumHome.exe)** · [Página y video](https://manueinstein-tech.github.io/albumhome/) · [English](README.md)
 
-> **Versión inicial (0.1), aún sin publicar.** Se probó en Windows con un ejemplo y con una descarga real muy pequeña. Guarda los ZIP de Google.
+[![Tus álbumes en la galería sin internet](docs/media/how-es.jpg)](https://manueinstein-tech.github.io/albumhome/#uso)
+
+AlbumHome lee los archivos ZIP de [Google Takeout](https://takeout.google.com) y arma una copia ordenada en tu disco.
+
+> **Versión inicial (0.1).** Se probó en Windows con una descarga real de 950 fotos. Guarda una segunda copia antes de borrar algo en Google.
 
 ## Qué obtienes
 
@@ -25,7 +29,9 @@ Tus fotos no salen de tu computadora, y los archivos de Google solo se leen.
 
 ## Cómo se usa
 
-En Windows, abre `run-windows.bat`. En otros sistemas: `pip install -r requirements.txt` y luego `python app.py`. Necesita Python 3.11 o superior.
+En Windows, abre `AlbumHome.exe`. No está firmado, así que Windows puede avisarte: pulsa **Más información** y **Ejecutar de todas formas**. Su SHA-256 está al lado, en [Releases](https://github.com/Manueinstein-tech/albumhome/releases).
+
+Desde el código, en Windows, macOS o Linux: `pip install -r requirements.txt` y luego `python app.py`. Necesita Python 3.11 o superior.
 
 La app busca la descarga sola. Revisa lo que trae, escribe cuántos ZIP te dio Google y pulsa **Copiar mis fotos**.
 
